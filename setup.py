@@ -19,6 +19,7 @@ setup(
     package_data={'readability': ['data/dale_chall_porterstem.txt', 'data/spache_easy_porterstem.txt']},
     include_package_data=True,
     license='MIT',
+    python_requires='>=3.8',
     install_requires=[
          'nltk>=3.9.1'
     ],

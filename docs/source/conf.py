@@ -23,9 +23,9 @@ copyright = '2019, Carmine M DiMascio'
 author = 'Carmine M DiMascio'
 
 # The short X.Y version
-version = '1.4'
+version = '1.5'
 # The full version, including alpha/beta/rc tags
-release = '1.4.4'
+release = '1.5.0'
 
 # -- General configuration ---------------------------------------------------
 

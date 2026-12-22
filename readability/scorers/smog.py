@@ -31,8 +31,9 @@ class Smog:
             all_sentences = True
 
         self.all_sentences = all_sentences
-        self._stats = stats if all_sentences else self._smog_text_stats(sentences)
-        self._num_sentences = stats.num_sentences if all_sentences else 30
+        self._stats = stats
+        self._sentences = sentences
+        self._smog_stats = None
 
     def score(self):
         score = self._score()
@@ -43,8 +44,16 @@ class Smog:
         )
 
     def _score(self):
-        num_complex_words = self._stats.num_poly_syllable_words
-        return 1.0430 * math.sqrt(30 * num_complex_words / self._num_sentences) + 3.1291
+        if self.all_sentences or self._stats.num_sentences < 30:
+            stats = self._stats
+            num_sentences = stats.num_sentences
+        else:
+            if self._smog_stats is None:
+                self._smog_stats = self._smog_text_stats(self._sentences)
+            stats = self._smog_stats
+            num_sentences = 30
+
+        return 1.0430 * math.sqrt(30 * stats.num_poly_syllable_words / num_sentences) + 3.1291
 
     def _grade_level(self, score):
         return str(round(score))
