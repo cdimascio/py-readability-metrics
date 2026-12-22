@@ -1,3 +1,5 @@
+import warnings
+
 from .exceptions import ReadabilityException
 from .text import Analyzer
 from .scorers import ARI, ColemanLiau, DaleChall, Flesch, \

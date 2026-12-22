@@ -65,19 +65,23 @@ Contributors should ignore the steps below.
 1. Login to https://readthedocs.org/
 2. Run build
 
-## Package
+## Publish to PyPI
 
-Contributors should ignore the steps below.
-
-Prerequisites:
-
-```shell
-pip install twine
-```
-
-publish 
+Update the version in `setup.py`, `readability/__init__.py` and
+`docs/source/conf.py`. Commit the release and run the checks from the repository root.
+Replace 1.6.0 with the version being released.
 
 ```shell
-rm -rf build dist py_readability_metrics.egg-info && python setup.py sdist bdist_wheel
-twine upload dist/*
+./publish.sh 1.6.0
 ```
+
+The script uses `.venv-release`, builds from the committed tree in a temporary
+directory and runs the tests against the installed wheel. After the commit
+lands on master and CI passes, run the following from that commit.
+
+```shell
+./publish.sh 1.6.0 --upload
+```
+
+Enter a project-scoped PyPI token when Twine prompts for a password.
+The script leaves tags and GitHub releases to the maintainer.
