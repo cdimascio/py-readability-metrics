@@ -16,11 +16,11 @@ Score the _readability_ of text using popular readability metrics including: [Fl
 .. code-block:: shell
 
     pip install py-readability-metrics
-    python -m nltk.downloader punkt
+    python -m nltk.downloader punkt_tab
 
 ## Usage
 
-Here is some text explaining some complicated stuff
+Use at least 100 words for most metrics. To score shorter texts with a warning, use `Readability(text, min_words=1)`. SMOG checks sentence count separately.
 
 .. code-block:: python
 

@@ -17,25 +17,22 @@ class Smog:
     def __init__(self, stats, sentences, all_sentences=False, ignore_length=False):
         """
         Computes the SMOG readability score (Harry McLaughlin, 1969 https://ogg.osu.edu/media/documents/health_lit/WRRSMOG_Readability_Formula_G._Harry_McLaughlin__1969_.pdf)
-        If all_sentences is false, computes the score as described in McLaughlin, 1969, using exactly 30 sentences
-        If all_sentences is true, adjusts the score to use all sentences in the text
+        Short documents require an explicit opt-in and use every sentence once.
         """
+        if not stats.num_sentences or not stats.num_words:
+            raise ReadabilityException('SMOG requires non-empty text.')
         if stats.num_sentences < 30:
-            if not ignore_length:
+            if not (all_sentences or ignore_length):
                 raise ReadabilityException(
-                    'SMOG requires 30 sentences. {} found'
-                    .format(stats.num_sentences))
-            else:
-                warnings.warn(
-                    'SMOG requires 30 sentences. {} found'
-                    .format(stats.num_sentences))
+                    'SMOG requires 30 sentences. {} found'.format(stats.num_sentences))
+            warnings.warn(
+                'SMOG recommends 30 sentences. Using all {} available sentences.'
+                .format(stats.num_sentences), stacklevel=3)
+            all_sentences = True
 
-
-        self._stats = stats
         self.all_sentences = all_sentences
-        if not self.all_sentences:
-            self._smog_stats = self._smog_text_stats(sentences)
-            
+        self._stats = stats if all_sentences else self._smog_text_stats(sentences)
+        self._num_sentences = stats.num_sentences if all_sentences else 30
 
     def score(self):
         score = self._score()
@@ -46,15 +43,8 @@ class Smog:
         )
 
     def _score(self):
-        if self.all_sentences:
-            smog_stats = self._stats
-            num_sentences = smog_stats.num_sentences
-        else:
-            smog_stats = self._smog_stats
-            num_sentences = 30
-        
-        num_complex_words = smog_stats.num_poly_syllable_words
-        return 1.0430 * math.sqrt(30 * num_complex_words / num_sentences) + 3.1291
+        num_complex_words = self._stats.num_poly_syllable_words
+        return 1.0430 * math.sqrt(30 * num_complex_words / self._num_sentences) + 3.1291
 
     def _grade_level(self, score):
         return str(round(score))
