@@ -32,7 +32,7 @@ class Flesch:
         return 206.835 - (1.015 * words_per_sent) - (84.6 * syllables_per_word)
 
     def _ease(self, score):
-        if score >= 90 and score <= 100:
+        if score >= 90:
             return 'very_easy'
         elif score >= 80 and score < 90:
             return 'easy'
@@ -48,7 +48,7 @@ class Flesch:
             return 'very_confusing'
 
     def _grade_levels(self, score):
-        if score >= 90 and score <= 100:
+        if score >= 90:
             return ['5']
         elif score >= 80 and score < 90:
             return ['6']

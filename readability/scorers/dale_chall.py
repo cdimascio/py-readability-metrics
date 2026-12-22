@@ -35,7 +35,7 @@ class DaleChall:
         return adjusted_score
 
     def _grade_levels(self, score):
-        if score <= 4.9:
+        if score < 5:
             return ['1', '2', '3', '4']
         elif score >= 5 and score < 6:
             return ['5', '6']

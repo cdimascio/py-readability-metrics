@@ -1,5 +1,5 @@
 # 📗 py-readability-metrics
-![Travis Build](https://travis-ci.org/cdimascio/py-readability-metrics.svg?branch=master) ![Python](https://img.shields.io/badge/python-3.x-blue.svg) [![Documentation Status](https://readthedocs.org/projects/py-readability-metrics/badge/?version=latest)](https://py-readability-metrics.readthedocs.io/en/latest/?badge=latest) [![wheel](https://img.shields.io/badge/wheel-yes-ff00c9.svg)](https://pypi.org/project/py-readability-metrics/) [![](https://img.shields.io/gitter/room/cdimascio-oss/community?color=%23eb205a)](https://gitter.im/cdimascio-oss/community) [![All Contributors](https://img.shields.io/badge/all_contributors-1-orange.svg?style=flat-square)](#contributors-)
+![Tests](https://github.com/cdimascio/py-readability-metrics/actions/workflows/tests.yml/badge.svg) ![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg) [![Documentation Status](https://readthedocs.org/projects/py-readability-metrics/badge/?version=latest)](https://py-readability-metrics.readthedocs.io/en/latest/?badge=latest) [![wheel](https://img.shields.io/badge/wheel-yes-ff00c9.svg)](https://pypi.org/project/py-readability-metrics/) [![](https://img.shields.io/gitter/room/cdimascio-oss/community?color=%23eb205a)](https://gitter.im/cdimascio-oss/community) [![All Contributors](https://img.shields.io/badge/all_contributors-1-orange.svg?style=flat-square)](#contributors-)
  [![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://lbesson.mit-license.org/)
 
 Score the _readability_ of text using popular readability formulas and metrics including: [Flesch Kincaid Grade Level](#flesch-kincaid-grade-level), [Flesch Reading Ease](#flesch-reading-ease), [Gunning Fog Index](#gunning-fog), [Dale Chall Readability](#dale-chall-readability), [Automated Readability Index (ARI)](#automated-readability-index-ari), [Coleman Liau Index](#coleman-liau-index), [Linsear Write](#linsear-write), [SMOG](#smog), and [SPACHE](#spache). 📗
@@ -13,9 +13,11 @@ Score the _readability_ of text using popular readability formulas and metrics i
 
 ## Install
 
+Version 1.5.0 requires Python 3.8 or newer. Download `punkt_tab` even if you already have `punkt`.
+
 ```shell
 pip install py-readability-metrics
-python -m nltk.downloader punkt
+python -m nltk.downloader punkt_tab
 ```
 
 ## Usage
@@ -36,7 +38,9 @@ r.smog()
 r.spache()
 ```
 
-**\*Note:** `text` must contain >= 100 words\*
+Most metrics require at least 100 words by default. For shorter documents,
+use `Readability(text, min_words=1)`. Scores from fewer than 100 words may
+be less reliable and trigger a warning. SMOG has a separate sentence minimum.
 
 ## Supported Metrics
 
@@ -188,7 +192,11 @@ print(s.score)
 print(s.grade_level)
 ```
 
-The original SMOG formula uses a sample of 30 sentences from the original text. However, the formula can be generalized to any number of sentences. You can use the generalized formula by passing the `all_sentences=True` argument to `smog()`
+By default, SMOG samples 30 sentences and raises `ReadabilityException` for
+shorter documents. Use `smog(all_sentences=True)` to score the whole text
+at any length. Use `smog(ignore_length=True)` to keep the standard sample
+for longer documents and fall back to the whole text for shorter ones.
+Both options warn below 30 sentences.
 
 **_call:_**
 

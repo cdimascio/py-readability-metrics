@@ -1,3 +1,4 @@
+from .exceptions import ReadabilityException
 from .text import Analyzer
 from .scorers import ARI, ColemanLiau, DaleChall, Flesch, \
     FleschKincaid, GunningFog, LinsearWrite, Smog, Spache
@@ -8,7 +9,9 @@ class Readability:
         self._analyzer = Analyzer()
         self._statistics = self._analyzer.analyze(text)
         self._min_words = min_words
-        if self._min_words < 100:
+        if not self._statistics.num_words and self._min_words <= 0:
+            raise ReadabilityException('At least one word is required.')
+        if self._min_words < 100 and self._statistics.num_words < 100:
             warnings.warn(
                 "Documents with fewer than 100 words may affect the accuracy of readability tests"
             )
@@ -41,9 +44,12 @@ class Readability:
         """Calculate Linsear Write."""
         return LinsearWrite(self._statistics, self._min_words).score()
 
-    def smog(self,all_sentences=False, ignore_length=False):
+    def smog(self, all_sentences=False, ignore_length=False):
         """SMOG Index.
-        `all_sentences` indicates whether SMOG should use a sample of 30 sentences, as described in the original paper, or if it should use all sentences in the text"""
+        By default sample 30 sentences. With all_sentences, use the entire
+        document. With ignore_length, use all sentences for short documents.
+        Both overrides warn when fewer than 30 sentences are available.
+        """
         return Smog(self._statistics, self._analyzer.sentences,
                     all_sentences=all_sentences, ignore_length=ignore_length).score()
 
