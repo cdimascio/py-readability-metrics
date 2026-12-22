@@ -1,6 +1,6 @@
 # py-readability-metrics
 
-[![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://lbesson.mit-license.org/) ![Python](https://img.shields.io/badge/python-%203.4%20%7C%203.5%20%7C%203.6-blue.svg)
+[![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](https://lbesson.mit-license.org/) ![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)
 .. image:: https://img.shields.io/badge/wheel-yes-ff00c9.svg
     :target: https://pypi.org/project/py-readability-metrics/
     :alt: wheel
@@ -12,6 +12,8 @@ Score the _readability_ of text using popular readability metrics including: [Fl
 </p>
 
 ## Install
+
+Version 1.5.0 requires Python 3.8 or newer. Download `punkt_tab` even if you already have `punkt`.
 
 .. code-block:: shell
 

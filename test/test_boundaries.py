@@ -5,7 +5,8 @@ from types import SimpleNamespace
 
 from readability import Readability
 from readability.exceptions import ReadabilityException
-from readability.scorers import DaleChall
+from readability.scorers import DaleChall, Smog
+from readability.text import Analyzer
 
 
 class ShortTextTest(unittest.TestCase):
@@ -45,6 +46,16 @@ class ShortTextTest(unittest.TestCase):
                         result = r.smog(all_sentences=all_sentences, ignore_length=ignore_length)
                     self.assertAlmostEqual(1.043 * math.sqrt(30 / count) + 3.1291,
                                            result.score)
+
+    def test_direct_smog_switches_sample_at_score_time(self):
+        analyzer = Analyzer()
+        stats = analyzer.analyze('The cat sat. ' * 10 + 'An elephant ran. ' + 'The cat sat. ' * 21)
+        scorer = Smog(stats, analyzer.sentences)
+        self.assertEqual(3.1291, scorer.score().score)
+        scorer.all_sentences = True
+        self.assertAlmostEqual(1.043 * math.sqrt(30 / 32) + 3.1291, scorer.score().score)
+        scorer.all_sentences = False
+        self.assertEqual(3.1291, scorer.score().score)
 
     def test_smog_sample_boundary(self):
         with warnings.catch_warnings():
