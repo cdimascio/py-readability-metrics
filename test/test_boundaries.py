@@ -21,6 +21,12 @@ class ShortTextTest(unittest.TestCase):
             with self.subTest(metric=metric):
                 self.assertTrue(math.isfinite(getattr(short, metric)().score))
 
+    def test_question_marks_do_not_count_as_words(self):
+        questions = Readability('Is it hot? ' * 25)
+        self.assertEqual(75, questions.statistics()['num_words'])
+        with self.assertRaises(ReadabilityException):
+            questions.ari()
+
     def test_no_warning_for_100_words_with_lower_minimum(self):
         with warnings.catch_warnings():
             warnings.simplefilter('error')
