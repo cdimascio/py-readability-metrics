@@ -20,6 +20,7 @@ setup(
     include_package_data=True,
     license='MIT',
     python_requires='>=3.8',
+    entry_points={"console_scripts": ["py-readability-metrics=readability.cli:main"]},
     install_requires=[
          'nltk>=3.9.1'
     ],
