@@ -43,6 +43,25 @@ Most metrics require at least 100 words by default. For shorter documents,
 use `Readability(text, min_words=1)`. Scores from fewer than 100 words may
 be less reliable and trigger a warning. SMOG has a separate sentence minimum.
 
+## Command-line usage
+
+After installing the package and downloading `punkt_tab` as shown above,
+you can score a UTF-8 text file directly:
+
+```shell
+py-readability-metrics article.txt
+py-readability-metrics article.txt --metric flesch --format json
+python -m readability article.txt --metric flesch-kincaid
+```
+
+The CLI initially supports ARI (default), Flesch Reading Ease, and
+Flesch-Kincaid Grade Level. Use `-` or omit the file argument to read
+standard input. The default minimum is 100 words; opt in to shorter
+texts with `--min-words 1` (scores may be less reliable).
+Inputs are limited to 1,000,000 characters. Results are written to
+standard output, errors to standard error. Use `--help` for options.
+These formulas are designed for English text.
+
 ## Supported Metrics
 
 - [Flesch Kincaid Grade Level](#flesch-kincaid-grade-level)
